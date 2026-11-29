@@ -1,0 +1,561 @@
+﻿<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>Олимпиадные задания по математике 2 класс</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: тетрадь в клетку — шапка, вкладки-туры, колонка карточек-задач с красными полями */
+:root{
+  --paper:#f7f9fc; --grid:#d9e4f2; --ink:#1d2a44; --muted:#5b6b86;
+  --card:#ffffff; --line:#c9d6e8; --accent:#2f5bd3; --accent-soft:#e3ebff;
+  --margin:#e0525b; --ok:#1f8a4c; --ok-soft:#dff3e7; --bad:#c2410c; --bad-soft:#fde8dc;
+  --star:#f2a900;
+  --f-head:"Rubik",system-ui,sans-serif; --f-body:"Nunito",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#121826; --grid:#1d2638; --ink:#e7ecf6; --muted:#9aa8c2; --card:#182133; --line:#2b3850;
+  --accent:#7f9dff; --accent-soft:#22305a; --margin:#ff7a82; --ok:#5ad48d; --ok-soft:#173826; --bad:#ff9a66; --bad-soft:#3d2216; --star:#ffc43d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#121826; --grid:#1d2638; --ink:#e7ecf6; --muted:#9aa8c2; --card:#182133; --line:#2b3850;
+  --accent:#7f9dff; --accent-soft:#22305a; --margin:#ff7a82; --ok:#5ad48d; --ok-soft:#173826; --bad:#ff9a66; --bad-soft:#3d2216; --star:#ffc43d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;}
+.wrap{max-width:860px;margin:0 auto;padding-block:24px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:10px;margin-bottom:18px}
+.eyebrow{font-family:var(--f-head);font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--margin)}
+h1{font-family:var(--f-head);font-weight:800;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0;text-wrap:balance}
+h1 span{color:var(--accent)}
+.lead{margin:0;color:var(--muted);max-width:62ch}
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin:6px 0 18px}
+.score b{font-family:var(--f-head);font-size:26px;font-variant-numeric:tabular-nums}
+.bar{flex:1 1 200px;height:12px;border-radius:99px;background:var(--accent-soft);overflow:hidden;min-width:0}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.btn-ghost{border:1.5px solid var(--line);background:transparent;color:var(--muted);border-radius:10px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:thin}
+.tab{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;font:700 15px var(--f-body);cursor:pointer;display:flex;gap:8px;align-items:center}
+.tab small{font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab[aria-selected="true"] small{color:#fff;opacity:.85}
+.sec-head{margin:4px 0 14px}
+.sec-head h2{font-family:var(--f-head);font-size:24px;margin:0 0 4px}
+.sec-head p{margin:0;color:var(--muted);font-size:15px}
+.sec-head a{color:var(--accent)}
+.tasks{display:grid;gap:14px}
+.task{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px 16px 58px;position:relative;min-width:0}
+.task::before{content:"";position:absolute;left:44px;top:0;bottom:0;width:2px;background:var(--margin);opacity:.55}
+.num{position:absolute;left:10px;top:14px;width:26px;text-align:center;font-family:var(--f-head);font-weight:800;font-size:20px;color:var(--margin)}
+.task.ok{border-color:var(--ok)}
+.task.done-sol{border-style:dashed}
+.meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.pts{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.stars{color:var(--star);font-size:16px;letter-spacing:2px}
+.q{margin:0 0 12px}
+.q .eq{font-family:var(--f-head);font-size:20px}
+.figure{margin:6px 0 12px;background:#fff;border-radius:10px;padding:8px;display:inline-block;max-width:100%;border:1px solid var(--line)}
+.figure img{display:block;max-width:100%;height:auto}
+.figs{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.answer{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.field{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.field label{font-weight:700}
+input[type=text],select{font:700 17px var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;min-width:0}
+input[type=text]{width:110px}
+input.wide{width:min(100%,340px)}
+select{padding-right:6px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;width:100%}
+.opt{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:9px 12px;font:600 16px var(--f-body);cursor:pointer;text-align:left}
+.opt b{font-family:var(--f-head);color:var(--accent);margin-right:6px}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-width:52px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:6px 12px;font:800 18px var(--f-head);cursor:pointer;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.signs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:800 24px var(--f-head);font-variant-numeric:tabular-nums}
+.sign{width:42px;height:42px;border-radius:10px;border:2px dashed var(--accent);background:var(--accent-soft);color:var(--accent);font:800 24px var(--f-head);cursor:pointer;line-height:1}
+.sign.set{border-style:solid}
+.live{font-size:15px;color:var(--muted);font-family:var(--f-body);font-weight:700;width:100%}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.check{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:9px 18px;font:800 16px var(--f-body);cursor:pointer}
+.check:disabled{opacity:.5;cursor:default}
+.hint{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:10px;padding:8px 14px;font:700 15px var(--f-body);cursor:pointer}
+.fb{margin-top:10px;padding:9px 12px;border-radius:10px;font-weight:700}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.sol{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--accent-soft);font-size:16px}
+.sol h4{margin:0 0 4px;font-family:var(--f-head);font-size:15px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+table.letters{border-collapse:collapse;margin:4px 0 12px;font:800 22px var(--f-head)}
+table.letters td{border:2px solid var(--ink);width:52px;height:46px;text-align:center}
+.star-svg{max-width:240px;width:100%;height:auto}
+.star-svg text{font-family:var(--f-head);font-weight:800;fill:currentColor}
+.star-svg .tip{fill:#e0525b}
+.final{margin-top:20px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.final p{margin:0}
+footer{margin-top:28px;color:var(--muted);font-size:14px}
+footer a{color:var(--accent)}
+.student{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.student label{font-weight:800}
+.student-note{color:var(--muted);font-size:14px;flex-basis:100%}
+.cert-btn{background:#f2a900;color:#1d2a44}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(15,20,40,.6);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;
+  padding-block:calc(env(safe-area-inset-top,0px) + 20px) calc(env(safe-area-inset-bottom,0px) + 20px);padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.modal-box{background:var(--card);color:var(--ink);border-radius:18px;padding:16px;width:min(100%,900px);display:grid;gap:12px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.modal-head h3{margin:0;font-family:var(--f-head);font-size:22px}
+#cert-canvas{width:100%;height:auto;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.18);background:#fff}
+.cert-msg{color:var(--muted);font-size:14px;align-self:center}
+/* Обложка: всегда яркая, одинаковая в обеих темах */
+.cover{position:relative;overflow:hidden;border-radius:24px;margin-bottom:18px;min-height:440px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;
+  background:radial-gradient(circle at 15% 20%,#ffd23f 0 14%,transparent 15%),radial-gradient(circle at 88% 82%,#3bceac 0 16%,transparent 17%),
+  linear-gradient(135deg,#ff4f79 0%,#ff8a3d 30%,#7b5cff 65%,#1fb6ff 100%);box-shadow:0 10px 30px rgba(60,40,140,.25)}
+.cover-in{position:relative;z-index:2;padding:40px 20px 34px;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:760px}
+.badge{background:#fff;color:#7b5cff;font:800 14px var(--f-head);letter-spacing:.1em;text-transform:uppercase;padding:6px 16px;border-radius:99px;box-shadow:0 4px 0 #ffd23f}
+.cover-title{font-family:var(--f-head);font-weight:800;font-size:clamp(36px,8vw,74px);line-height:1.02;margin:0;text-wrap:balance;text-shadow:0 4px 0 rgba(40,20,110,.35)}
+.cover-title span{display:inline-block}
+.cover-title .w1{color:#fff}
+.cover-title .w2{color:#ffe14d}
+.cover-title .w3{color:#fff;font-size:.72em}
+.grade{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.6);border-radius:18px;padding:4px 18px 4px 8px}
+.grade b{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#ffe14d;color:#ff4f79;font:800 38px var(--f-head);box-shadow:0 4px 0 #e0a800}
+.grade span{font:800 26px var(--f-head);text-transform:uppercase;letter-spacing:.06em}
+.part{font:800 clamp(26px,5vw,40px) var(--f-head);color:#ffe14d;text-shadow:0 3px 0 rgba(40,20,110,.35);letter-spacing:.04em;margin-top:-4px}
+.author{margin:18px 0 0;font-size:16px;line-height:1.35;background:rgba(30,20,80,.32);padding:10px 22px;border-radius:14px}
+.author strong{font-family:var(--f-head);font-size:clamp(18px,3.4vw,24px);font-weight:700}
+.deco{position:absolute;inset:0;z-index:1;pointer-events:none}
+.deco span{position:absolute;font:800 64px var(--f-head);opacity:.32;color:#fff;animation:float 6s ease-in-out infinite}
+.deco .s1{left:5%;top:8%;color:#ffe14d;opacity:.8}.deco .s2{left:84%;top:6%;font-size:86px}.deco .s3{left:76%;top:40%;color:#ffe14d;opacity:.7;animation-delay:-2s}
+.deco .s4{left:8%;top:62%;font-size:80px;animation-delay:-1s}.deco .s5{left:22%;top:30%;font-size:44px;animation-delay:-3s}.deco .s6{left:90%;top:60%;color:#3bceac;opacity:.9;font-size:90px}
+.deco .s7{left:3%;top:36%;font-size:50px;animation-delay:-4s}.deco .s8{left:66%;top:78%;font-size:70px;color:#ffe14d;opacity:.7}.deco .s9{left:30%;top:80%;font-size:56px;animation-delay:-2.5s}
+.deco .s10{left:60%;top:4%;font-size:48px;animation-delay:-1.5s}.deco .s11{left:18%;top:4%;font-size:40px}.deco .s12{left:92%;top:30%;font-size:40px;animation-delay:-3.5s}
+.sh{position:absolute;display:block}
+.c1{width:70px;height:70px;border-radius:50%;border:8px solid #ffe14d;left:70%;top:18%;opacity:.8}
+.c2{width:46px;height:46px;border-radius:50%;background:#3bceac;left:14%;top:84%;opacity:.9}
+.t1{width:0;height:0;border-left:34px solid transparent;border-right:34px solid transparent;border-bottom:58px solid #3bceac;left:12%;top:46%;opacity:.85;transform:rotate(-12deg)}
+.t2{width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-bottom:40px solid #ffe14d;left:82%;top:86%;opacity:.9;transform:rotate(18deg)}
+.q1{width:52px;height:52px;background:#ff4f79;border:5px solid #fff;left:86%;top:46%;transform:rotate(20deg);opacity:.75}
+.q2{width:36px;height:36px;background:#7b5cff;border:4px solid #ffe14d;left:40%;top:6%;transform:rotate(-15deg)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (max-width:520px){.cover{min-height:400px}.deco span{font-size:40px!important}.c1,.q1,.t1{transform:scale(.6)}}
+@media (prefers-reduced-motion:reduce){.deco span{animation:none}}
+@media (max-width:520px){.task{padding:14px 14px 14px 46px}.task::before{left:34px}.num{left:4px}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap">
+  <section class="cover" aria-label="Обложка">
+    <div class="deco" aria-hidden="true">
+      <span class="s1">+</span><span class="s2">7</span><span class="s3">×</span><span class="s4">=</span><span class="s5">3</span>
+      <span class="s6">−</span><span class="s7">9</span><span class="s8">:</span><span class="s9">5</span><span class="s10">2</span>
+      <span class="s11">%</span><span class="s12">8</span>
+      <i class="sh c1"></i><i class="sh t1"></i><i class="sh q1"></i><i class="sh c2"></i><i class="sh t2"></i><i class="sh q2"></i>
+    </div>
+    <div class="cover-in">
+      <div class="badge">Математика · 2 класс</div>
+      <h1 class="cover-title"><span class="w1">Олимпиадные</span> <span class="w2">задания</span> <span class="w3">по математике</span></h1>
+      <div class="grade"><b>2</b><span>класс</span></div>
+      <div class="part">Часть 2</div>
+      <p class="author">Автор-разработчик<br><strong>Николаева Марианна Ивановна</strong></p>
+    </div>
+  </section>
+  <header>
+    <p class="lead">Выбери тур, реши задачи и нажми «Проверить». За верный ответ получишь баллы. Если не получается, открой решение, но тогда баллы за задачу не начислятся.</p>
+  </header>
+
+  <div class="student">
+    <label for="student-name">Имя и фамилия ученика</label>
+    <input type="text" id="student-name" class="wide" placeholder="например: Иван Петров" maxlength="40" autocomplete="off">
+    <span class="student-note">Имя появится в сертификате за каждый пройденный тур.</span>
+  </div>
+  <div class="score" aria-live="polite">
+    <div>Всего баллов: <b id="total">0</b> <span id="max" style="color:var(--muted)"></span></div>
+    <div class="bar"><i id="barfill"></i></div>
+    <button class="btn-ghost" id="reset" type="button">Начать заново</button>
+  </div>
+
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <main id="main"></main>
+
+  <footer>
+    Задания взяты из присланных материалов (олимпиады 2 класса) и из 1-го тура XX олимпиады «Систематики» —
+    <a href="https://systematika.org/olimpiada/tasks/20-olimp-1-2/" target="_blank" rel="noopener">systematika.org</a>.
+  </footer>
+</div>
+
+<div class="modal" id="cert-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cert-h">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="cert-h">Сертификат</h3>
+      <button type="button" class="btn-ghost" id="cert-close">Закрыть</button>
+    </div>
+    <div class="field cert-name">
+      <label for="cert-name-in">Имя ученика:</label>
+      <input type="text" id="cert-name-in" class="wide" maxlength="40" placeholder="Впиши имя и фамилию" autocomplete="off">
+    </div>
+    <canvas id="cert-canvas" width="1600" height="1130" aria-label="Сертификат ученика"></canvas>
+    <div class="actions">
+      <button type="button" class="check" id="cert-save">Скачать сертификат (PNG)</button>
+      <span class="cert-msg" id="cert-msg"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+const S = (n)=>"★".repeat(n);
+const SECTIONS = [
+ {id:"r1", name:"Разминка", desc:"Олимпиада из документа: 10 задач от 1 до 4 баллов.", tasks:[
+  {pts:1,q:"Запиши все двузначные числа, в которых единиц на четыре больше, чем десятков.",t:"set",a:[15,26,37,48,59],ph:"например: 15, 26",
+   sol:"Десятков может быть от 1 до 5 (единиц тогда 5…9): <b>15, 26, 37, 48, 59</b>. Число 04 двузначным не считается."},
+  {pts:1,q:"Боря гостил в деревне у бабушки 16 дней. Сколько это недель и дней?",t:"fields",f:[{l:"недель",a:2},{l:"дней",a:2}],
+   sol:"В неделе 7 дней. 16 = 7 + 7 + 2, значит <b>2 недели и 2 дня</b>."},
+  {pts:1,q:"Ребята делают гирлянду: красное колечко, жёлтое, синее, зелёное, и снова по порядку. Какого цвета будет десятое колечко?",t:"choice",o:["красное","жёлтое","синее","зелёное"],a:1,
+   sol:"Цвета повторяются через 4. Колечки 1, 5, 9 красные, значит 10-е — <b>жёлтое</b>."},
+  {pts:2,q:"Вставь пропущенные знаки «+» или «−». Нажимай на клеточки между числами.",t:"signs",nums:[1,2,3,4,5],target:7,ops:["+","−"],
+   sol:"<b>1 + 2 + 3 − 4 + 5 = 7</b>"},
+  {pts:2,q:"Сестре 3 года, а брату 8 лет. Сколько лет будет брату, когда сестре исполнится 7 лет?",t:"num",a:12,unit:"лет",
+   sol:"Брат старше на 8 − 3 = 5 лет. Когда сестре 7, брату 7 + 5 = <b>12 лет</b>."},
+  {pts:2,q:"Выбери три числа, сумма которых равна 50.",t:"pick",from:[21,19,30,25,12,7,15,6,27],n:3,target:50,
+   sol:"<b>19 + 25 + 6 = 50</b>"},
+  {pts:3,q:"Аня, Женя и Нина получили за контрольную разные оценки, двоек не было. У Ани не «3», у Нины не «3» и не «5». Какую оценку получила каждая?",t:"sels",f:[{l:"Аня",o:["3","4","5"],a:"5"},{l:"Нина",o:["3","4","5"],a:"4"},{l:"Женя",o:["3","4","5"],a:"3"}],
+   sol:"У Нины не 3 и не 5, значит 4. У Ани не 3, значит 5. Жене остаётся 3. <b>Аня — 5, Нина — 4, Женя — 3.</b>"},
+  {pts:3,q:"У Лены в двух коробках 16 карандашей. Когда она взяла из одной коробки 3 карандаша, в ней осталось 8. Сколько карандашей было в каждой коробке?",t:"fields",unordered:true,f:[{l:"в первой",a:11},{l:"во второй",a:5}],
+   sol:"В первой было 8 + 3 = 11, во второй 16 − 11 = 5. <b>11 и 5.</b>"},
+  {pts:3,q:"Было 9 листов бумаги. Некоторые из них разрезали на три части. Всего стало 15 листов. Сколько листов разрезали?",t:"num",a:3,unit:"листа",
+   sol:"Каждый разрезанный лист добавляет 2 листа. Добавилось 15 − 9 = 6, значит разрезали 6 : 2 = <b>3 листа</b>."},
+  {pts:4,q:"Одна девочка любит колокольчики, другая — ромашки, третья — васильки.<br>Таня: «Я люблю колокольчики» (неправда).<br>Вера: «Я люблю не васильки» (правда).<br>Оля: «Я не люблю васильки» (неправда).<br>Какие цветы любит Вера?",t:"choice",o:["колокольчики","ромашки","васильки"],a:0,
+   sol:"Оля сказала неправду, значит она любит васильки. Таня любит не колокольчики, значит ромашки. Вере остаются <b>колокольчики</b>."}
+ ]},
+ {id:"t1", name:"I тур", desc:"Задачи на логику, числа и время.", tasks:[
+  {pts:1,q:"Оля выше Веры, а Вера выше Наташи. Кто выше: Наташа или Оля?",t:"choice",o:["Наташа","Оля"],a:1,sol:"Оля выше Веры, а Вера выше Наташи, значит <b>Оля</b> выше Наташи."},
+  {pts:1,q:"Какое число получится, если сложить самое большое двузначное и самое маленькое трёхзначное числа?",t:"num",a:199,sol:"99 + 100 = <b>199</b>"},
+  {pts:1,q:"В классе 21 ученик. Сколько потребуется парт, чтобы рассадить всех учеников (за партой сидят двое)?",t:"num",a:11,unit:"парт",sol:"10 парт — это 20 учеников, и ещё одному нужна своя парта: <b>11 парт</b>."},
+  {pts:1,q:"У Нины 7 открыток, а у Кристины на 4 меньше. Сколько открыток Нина отдала Кристине, если теперь у девочек открыток поровну?",t:"num",a:2,unit:"открытки",sol:"У Кристины 3. Всего 10, поровну — по 5. Нина отдала 7 − 5 = <b>2 открытки</b>."},
+  {pts:2,q:"Из цифр 2, 6 и 9 составь все трёхзначные числа без повторения цифр.",t:"set",a:[269,296,629,692,926,962],ph:"через запятую",sol:"<b>269, 296, 629, 692, 926, 962</b> — всего 6 чисел."},
+  {pts:2,q:"В корзине меньше десяти яблок. Их можно раздать поровну и двум, и трём детям. Сколько яблок в корзине?",t:"num",a:6,unit:"яблок",sol:"Число делится и на 2, и на 3 и меньше 10: это <b>6</b>."},
+  {pts:2,q:"В полдень в городе светит солнце. Можно ли надеяться, что через 36 часов будет светить солнышко, если пасмурной погоды в ближайшие три дня не ожидается?",t:"choice",o:["Да","Нет"],a:1,sol:"Через 24 часа снова будет полдень, ещё через 12 часов — полночь. <b>Нет, будет ночь.</b>"},
+  {pts:3,q:"Стороны треугольника — три числа, идущие подряд. Периметр равен 18 см. Чему равна каждая сторона?",t:"fields",unordered:true,f:[{l:"1-я",a:5,u:"см"},{l:"2-я",a:6,u:"см"},{l:"3-я",a:7,u:"см"}],sol:"Средняя сторона 18 : 3 = 6 см, соседние 5 и 7. <b>5 см, 6 см, 7 см.</b>"},
+  {pts:3,q:"Галя, Лена и Вера собирали яблоки, груши и сливы, каждая что-то одно. Больше всего собрали яблок. Лена не собирала груши, а Лена и Вера вдвоём собрали меньше, чем Галя. Кто что собирал?",t:"sels",f:[{l:"Галя",o:["яблоки","груши","сливы"],a:"яблоки"},{l:"Лена",o:["яблоки","груши","сливы"],a:"сливы"},{l:"Вера",o:["яблоки","груши","сливы"],a:"груши"}],sol:"Галя собрала больше двух подруг вместе, значит яблоки. Лена не груши — сливы. Вера — груши."},
+  {pts:4,q:"Вадик сделал для сестрёнки книжку-малышку. Чтобы пронумеровать все страницы, понадобилось 15 цифр. Сколько страниц в книжке? (Обложка не нумеруется.)",t:"num",a:12,unit:"страниц",sol:"Страницы 1–9: 9 цифр. Осталось 6 цифр — это три двузначных номера: 10, 11, 12. <b>12 страниц.</b>"},
+  {pts:5,q:"Арбуз и дыня вместе весят 8 кг, а три арбуза и две дыни — 22 кг. Сколько весит арбуз и сколько дыня?",t:"fields",f:[{l:"арбуз",a:6,u:"кг"},{l:"дыня",a:2,u:"кг"}],sol:"Два арбуза и две дыни весят 16 кг. Значит лишний арбуз весит 22 − 16 = 6 кг, а дыня 8 − 6 = 2 кг."}
+ ]},
+ {id:"t2", name:"II тур", desc:"Задачи посложнее: шифры, весы и возраст.", tasks:[
+  {pts:1,q:"В стакан, кружку и чашку налили молоко, простоквашу и кефир. В кружке не кефир. В чашке не кефир и не простокваша. Что куда налили?",t:"sels",f:[{l:"стакан",o:["молоко","простокваша","кефир"],a:"кефир"},{l:"кружка",o:["молоко","простокваша","кефир"],a:"простокваша"},{l:"чашка",o:["молоко","простокваша","кефир"],a:"молоко"}],sol:"В чашке молоко. Кефир не в кружке и не в чашке — значит в стакане. В кружке простокваша."},
+  {pts:2,q:"В вагоне едут 30 футболистов и 22 хоккеиста, причём 10 человек играют и в футбол, и в хоккей. Сколько спортсменов в вагоне?",t:"num",a:42,sol:"30 + 22 = 52, но 10 человек посчитаны дважды: 52 − 10 = <b>42</b>."},
+  {pts:2,q:"На блюде пирожки с мясом, повидлом и капустой. С мясом на 9 меньше, чем с повидлом, а с повидлом на 7 меньше, чем с капустой. С повидлом 18 пирожков. Сколько пирожков с мясом и с капустой?",t:"fields",f:[{l:"с мясом",a:9},{l:"с капустой",a:25}],sol:"С мясом 18 − 9 = 9, с капустой 18 + 7 = 25."},
+  {pts:2,q:"Расшифруй пример: <span class='eq'>1А + 2А + 3А = 7А</span>. Все буквы А — одна и та же цифра. Какая?",t:"num",a:5,sol:"15 + 25 + 35 = 75. <b>А = 5.</b>"},
+  {pts:3,q:"Валя и Миша весят столько же, сколько Боря и Коля. Миша весит 32 кг, Боря — 40 кг. Кто тяжелее: Валя или Коля?",t:"choice",o:["Валя","Коля","одинаково"],a:0,sol:"Миша легче Бори на 8 кг, значит Валя тяжелее Коли на 8 кг."},
+  {pts:3,q:"Костюм девочки — это кофта и юбка. Сколько разных костюмов можно составить из четырёх кофт и трёх юбок?",t:"num",a:12,unit:"костюмов",sol:"К каждой из 4 кофт подходит 3 юбки: 4 · 3 = <b>12</b>."},
+  {pts:4,q:"Книги связывают пачками. По две — остаётся одна книга, по три — две, по четыре — три. Какое наименьшее число книг?",t:"num",a:11,unit:"книг",sol:"Если добавить одну книгу, число разделится на 2, 3 и 4. Наименьшее такое число 12, значит книг <b>11</b>."},
+  {pts:4,q:"На одной чаше весов 5 яблок и 3 груши, на другой — 4 яблока и 4 груши. Весы в равновесии. Что легче: яблоко или груша?",t:"choice",o:["яблоко","груша","весят одинаково"],a:2,sol:"Уберём с каждой чаши 4 яблока и 3 груши: останется 1 яблоко против 1 груши. <b>Весят одинаково.</b>"},
+  {pts:5,q:"Трёх девочек спросили, сколько им лет.<br>Маша: «Мне вместе с Наташей 21 год».<br>Наташа: «Я моложе Тамары на 4 года».<br>Тамара: «Нам всем вместе 34 года».<br>Сколько лет каждой?",t:"fields",f:[{l:"Маше",a:12},{l:"Наташе",a:9},{l:"Тамаре",a:13}],sol:"Тамаре 34 − 21 = 13, Наташе 13 − 4 = 9, Маше 21 − 9 = 12."}
+ ]},
+ {id:"test", name:"Тест с картинками", desc:"Выбери один ответ из четырёх. Рекомендуемое время — 40 минут.", tasks:[
+  {pts:2,q:"Аня идёт из школы домой 4 минуты. Сколько минут она потратит, если пойдёт с такой же скоростью вместе с тремя подругами?",t:"choice",o:["16 мин","4 мин","3 мин","1 мин"],a:1,sol:"Скорость та же, значит и время то же: <b>4 минуты</b>. Подруги на время не влияют."},
+  {pts:2,q:"Выбери фигуру, которая не является квадратом и не тёмная.",imgs:["image1.png"],t:"choice",o:["квадрат","круг","треугольник","пятиугольник"],a:2,sol:"Не тёмные — квадрат и треугольник. Квадрат не подходит, значит <b>треугольник</b>."},
+  {pts:2,q:"К кому в гости пойдёт шарик? Проследи его ниточку.",imgs:["image2.png","image10.png"],t:"choice",o:["пирамидка","трапеция","ромбик","пятиугольник"],a:0,solImg:"image11.png",sol:"Ниточка шарика ведёт к <b>пирамидке</b>."},
+  {pts:2,q:"Какую дыню надо положить на правую чашу весов, чтобы весы были в равновесии?",imgs:["image4.png","image5.png"],t:"choice",o:["6 кг","9 кг","5 кг","7 кг"],a:0,sol:"Слева 15 + 7 + 5 = 27 кг, справа 16 + 5 = 21 кг. Не хватает 27 − 21 = <b>6 кг</b>."},
+  {pts:2,q:"На столе 1 ананас, 6 апельсинов и яблоки. Ананас и яблоки вместе — на 4 больше, чем апельсинов. Сколько всего фруктов?",t:"choice",o:["11","12","15","16"],a:3,sol:"Ананас и яблоки: 6 + 4 = 10. Всего 10 + 6 = <b>16</b>."},
+  {pts:2,q:"Сколько чисел в круге не являются числами пятого десятка?",imgs:["image6.png"],t:"choice",o:["10","9","5","6"],a:2,sol:"Пятый десяток — числа от 41 до 50. В круге к нему не относятся 4, 7, 19, 51, 57 — их <b>5</b>. Числа вне круга не считаем."},
+  {pts:2,q:"У жеребёнка, ослика, кролика и козлёнка было 2 яблока и 2 морковки, у каждого по одному. У козлёнка и ослика плоды одинаковые. У кролика была морковка. Выбери верную картинку (ряды сверху вниз: А, Б, В, Г).",imgs:["image7.png"],t:"choice",o:["ряд А","ряд Б","ряд В","ряд Г"],a:1,sol:"У кролика морковка, а у козлёнка и ослика одинаковые плоды — значит это яблоки, а у жеребёнка морковка. Так нарисовано во <b>втором ряду (Б)</b>."},
+  {pts:2,q:"Три грибника собрали белые грибы. Первый отдал на суп 5 грибов, второй 4, третий 3. После этого у каждого осталось по 12 грибов. Сколько грибов собрали всего?",t:"choice",o:["12","24","36","48"],a:3,sol:"Осталось 12 + 12 + 12 = 36, отдали 5 + 4 + 3 = 12. Всего 36 + 12 = <b>48</b>."},
+  {pts:2,q:"В какой фигуре меньше всего клеточек, если две половинки считать за одну целую?",imgs:["image8.png"],t:"choice",o:["А (первая)","Б (вторая)","В (третья)","Г (четвёртая)"],a:1,solImg:"image12.png",sol:"А: 8 + 2 = 10. Б: 6 + 2 = 8. В: 8 + 1 = 9. Г: 8 + 2 = 10. Меньше всего в фигуре <b>Б</b>."},
+  {pts:2,q:"Сколько всего прямоугольников на рисунке?",imgs:["image9.png"],t:"choice",o:["6","10","18","25"],a:2,solImg:"image13.png",sol:"Прямоугольники из одной полосы: 1 + 1 + 1 + 3 = 6. Из двух полос: 2 + 2 + 2 + 6 = 12. Всего 6 + 12 = <b>18</b>."}
+ ]},
+ {id:"pdf", name:"Вопросы-смекалки", desc:"Задания из PDF-файла: на внимательность и сообразительность.", tasks:[
+  {pts:2,q:"Коротышки из Солнечного города решили заниматься спортом. Гимнастику выбрали 12 коротышек, бокс — на 4 меньше, а футбол — на 5 больше, чем бокс. Сколько коротышек занялись спортом? Какой вид спорта им нравится больше всего?",t:"mixed",f:[{l:"всего",a:33},{l:"любимый спорт",o:["гимнастика","бокс","футбол"],a:"футбол"}],sol:"Бокс: 12 − 4 = 8. Футбол: 8 + 5 = 13. Всего 12 + 8 + 13 = <b>33</b>. Больше всего выбрали <b>футбол</b>."},
+  {pts:2,q:"Сколько раз можно прочитать слово «река»? Перепрыгивать через клеточку нельзя.<table class='letters'><tr><td>Р</td><td>Е</td><td>К</td></tr><tr><td>Е</td><td>К</td><td>А</td></tr></table>",t:"num",a:3,unit:"раза",sol:"Р→Е→К→А тремя путями: вправо-вправо-вниз, вправо-вниз-вправо, вниз-вправо-вправо. <b>3 раза.</b>"},
+  {pts:1,q:"Собрали вместе 7 стогов сена и 11 стогов. Сколько стогов получилось?",t:"num",a:1,unit:"стог",sol:"Если всё сено собрать вместе, получится <b>1 большой стог</b>."},
+  {pts:2,q:"Валя, Наташа и Катя пришли в театр в платьях разного цвета: белом, сером и чёрном. Валя — не в чёрном и не в сером, Катя — не в чёрном. В каком платье была каждая?",t:"sels",f:[{l:"Валя",o:["белое","серое","чёрное"],a:"белое"},{l:"Наташа",o:["белое","серое","чёрное"],a:"чёрное"},{l:"Катя",o:["белое","серое","чёрное"],a:"серое"}],sol:"Валя в белом. Катя не в чёрном — значит в сером. Наташа в чёрном."},
+  {pts:1,q:"Петя Задачкин задумал число <i>а</i> и прибавил к нему 12. Сумма получилась на 1 меньше, чем 16. Какое число задумано?",t:"num",a:3,sol:"Сумма 16 − 1 = 15. <i>а</i> = 15 − 12 = <b>3</b>."},
+  {pts:2,q:"Можно ли пятью двойками записать число 28?",t:"choice",o:["Да","Нет"],a:0,sol:"<b>Да:</b> 22 + 2 + 2 + 2 = 28."},
+  {pts:1,q:"За столом сидели две дочки, две матери и одна бабушка. Сколько человек сидело за столом?",t:"num",a:3,unit:"человека",sol:"Бабушка, её дочь и внучка: дочь — одновременно мать и дочка. <b>3 человека.</b>"},
+  {pts:3,q:"Расставь числа 2, 3, 4, 5, 6, 7 в уголки звезды так, чтобы каждая пара чисел напротив друг друга вместе с числом 1 в середине давала 10. Какое число будет напротив каждого?",star:true,t:"fields",f:[{l:"напротив 2",a:7},{l:"напротив 3",a:6},{l:"напротив 4",a:5}],sol:"Каждая пара должна давать 10 − 1 = 9: <b>2 и 7, 3 и 6, 4 и 5</b>."},
+  {pts:2,q:"Поставь вместо звёздочек знаки действий, чтобы равенства стали верными.",t:"signs",multi:[{nums:[4,4,13],target:13},{nums:[21,8,8],target:21}],ops:["+","−","×",":"],sol:"Например: <b>4 − 4 + 13 = 13</b> и <b>21 + 8 − 8 = 21</b>. Подходят и другие: 4 : 4 × 13 = 13, 21 × 8 : 8 = 21."},
+  {pts:2,q:"Канистра, полная масла, весит 17 кг, а заполненная наполовину — 9 кг. Сколько весит пустая канистра?",t:"num",a:1,unit:"кг",sol:"Половина масла весит 17 − 9 = 8 кг, всё масло 16 кг. Пустая канистра: 17 − 16 = <b>1 кг</b>."}
+ ]},
+ {id:"sys", name:"Систематика", desc:"Задачи по мотивам 1-го тура XX олимпиады «Систематики» для 2 класса.", link:"https://systematika.org/olimpiada/tasks/20-olimp-1-2/", tasks:[
+  {pts:3,q:"Поставь между числами знаки «+» или «−», чтобы получилось 12. Сколько минусов понадобилось?",t:"signs",nums:[5,3,2,5,3,2],target:12,ops:["+","−"],sol:"<b>5 + 3 − 2 + 5 + 3 − 2 = 12</b>. Сумма всех чисел 20, лишние 8 — это две двойки с минусом. Понадобилось <b>2 минуса</b>."},
+  {pts:3,q:"Кирилл взвешивал игрушки: трактор, мяч и одинаковые машинки. Трактор тяжелее, чем машинка и мяч вместе. Трактор вместе с мячом тяжелее 5 машинок. Что тяжелее: трактор или 3 машинки?",t:"choice",o:["3 машинки","трактор","весят одинаково","нельзя узнать"],a:1,sol:"Сложим оба условия: два трактора и мяч тяжелее, чем мяч и 6 машинок. Значит один трактор тяжелее <b>3 машинок</b> — ответ: трактор."},
+  {pts:3,q:"Ира берёт в отпуск колечко, браслет и бантик. Носить можно одно украшение или несколько вместе. Сколько разных наборов украшений может получиться?",t:"choice",o:["5","6","7","8","9"],a:2,sol:"По одному: 3 набора. По два: колечко+браслет, колечко+бантик, браслет+бантик — 3. Все три — 1. Всего <b>7</b>."},
+  {pts:4,q:"Аня, Вера, Стелла и Даша садятся на 4 соседних места в зале. Даша и Стелла хотят сидеть рядом, а Стелла с Аней рядом сидеть не хотят. Сколькими способами они могут сесть?",t:"choice",o:["2","4","7","8","10"],a:3,sol:"Даша и Стелла рядом — 12 способов. В 4 из них рядом со Стеллой оказывается Аня. Остаётся 12 − 4 = <b>8</b>."},
+  {pts:4,q:"Каждый раз, когда Кролик поднимается на 4 ступеньки, Черепаха спускается к нему на 3. Кролик стоит на 1-й ступеньке, Черепаха — на 43-й. На какой ступеньке они встретятся?",t:"choice",o:["21","25","34","37","43"],a:1,sol:"Между ними 42 ступеньки, за раз они сближаются на 4 + 3 = 7. Встретятся через 6 раз. Кролик будет на 1 + 6 · 4 = <b>25</b>-й ступеньке."},
+  {pts:4,q:"Фея Луми делает 14 сияющих звёздочек, каждая занимает 300 секунд. Ещё она вплетает в ковёр 6 лунных ниточек, каждая — 20 минут. Сколько времени займёт вся работа?",t:"choice",o:["3 ч 10 мин","2 ч 50 мин","4 ч 30 мин","1 ч 40 мин"],a:0,sol:"300 секунд = 5 минут. Звёздочки: 14 · 5 = 70 мин. Ниточки: 6 · 20 = 120 мин. Всего 190 мин = <b>3 ч 10 мин</b>."}
+ ]}
+];
+
+const KEY="olymp2-state-v1";
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){state={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+let current="r1";
+try{current=localStorage.getItem(KEY+"-tab")||"r1"}catch(e){}
+if(location.hash && SECTIONS.some(s=>"#"+s.id===location.hash)) current=location.hash.slice(1);
+
+const nums=s=>(String(s).match(/\d+/g)||[]).map(Number);
+const norm=s=>String(s).trim().toLowerCase().replace(/ё/g,"е");
+const el=(tag,attrs={},html="")=>{const e=document.createElement(tag);for(const k in attrs){if(k==="class")e.className=attrs[k];else e.setAttribute(k,attrs[k])}if(html)e.innerHTML=html;return e};
+const LETTERS="АБВГДЕ";
+
+function evalExpr(ns,ops){
+  // сначала × и :, потом + и −
+  let vals=[ns[0]], o=[];
+  for(let i=0;i<ops.length;i++){
+    const op=ops[i], n=ns[i+1];
+    if(op==="×") vals[vals.length-1]*=n;
+    else if(op===":") vals[vals.length-1]/=n;
+    else {o.push(op); vals.push(n)}
+  }
+  let r=vals[0]; o.forEach((op,i)=>{r = op==="+" ? r+vals[i+1] : r-vals[i+1]});
+  return r;
+}
+
+function totals(){
+  let got=0,max=0;
+  SECTIONS.forEach(s=>s.tasks.forEach((t,i)=>{max+=t.pts; const st=state[s.id+"-"+i]; if(st==="ok") got+=t.pts;}));
+  return {got,max};
+}
+function secScore(s){let g=0,m=0;s.tasks.forEach((t,i)=>{m+=t.pts;if(state[s.id+"-"+i]==="ok")g+=t.pts});return {g,m}}
+
+function renderTabs(){
+  const nav=document.getElementById("tabs"); nav.innerHTML="";
+  SECTIONS.forEach(s=>{
+    const {g,m}=secScore(s);
+    const b=el("button",{class:"tab",role:"tab",type:"button","aria-selected":String(s.id===current),id:"tab-"+s.id},`${s.name} <small>${g}/${m}</small>`);
+    b.onclick=()=>{current=s.id;try{localStorage.setItem(KEY+"-tab",current)}catch(e){};history.replaceState(null,"","#"+s.id);renderTabs();renderSection();window.scrollTo({top:document.getElementById("tabs").offsetTop-10})};
+    nav.appendChild(b);
+  });
+  const {got,max}=totals();
+  document.getElementById("total").textContent=got;
+  document.getElementById("max").textContent="из "+max;
+  document.getElementById("barfill").style.width=(max?got/max*100:0)+"%";
+}
+
+function starSVG(show){
+  const pts=[]; for(let k=0;k<6;k++){const a=-Math.PI/2+k*Math.PI/3; pts.push([120+92*Math.cos(a),120+92*Math.sin(a)])}
+  const tri1=[0,2,4].map(i=>pts[i].join(",")).join(" "), tri2=[1,3,5].map(i=>pts[i].join(",")).join(" ");
+  const lab=show?["2","4","6","7","5","3"]:["?","?","?","?","?","?"];
+  let t=""; pts.forEach((p,k)=>{const lx=120+68*Math.cos(-Math.PI/2+k*Math.PI/3), ly=120+68*Math.sin(-Math.PI/2+k*Math.PI/3)+7; t+=`<text x="${lx}" y="${ly}" text-anchor="middle" font-size="20" class="${show?'':'tip'}">${lab[k]}</text>`});
+  return `<svg class="star-svg" viewBox="0 0 240 240" role="img" aria-label="Шестиконечная звезда с числом 1 в середине"><polygon points="${tri1}" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="${tri2}" fill="none" stroke="currentColor" stroke-width="2"/><text x="120" y="134" text-anchor="middle" font-size="40">1</text>${t}</svg>`;
+}
+
+function buildAnswer(t,box,id){
+  // возвращает функцию check() -> {ok:boolean, msg?}
+  if(t.t==="num"){
+    const f=el("div",{class:"field"}); const inp=el("input",{type:"text",inputmode:"numeric",id:id+"-in","aria-label":"Ответ"});
+    f.append(el("label",{for:id+"-in"},"Ответ:"),inp); if(t.unit) f.append(el("span",{},t.unit)); box.append(f);
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter")box.closest(".task").querySelector(".check").click()});
+    return ()=>{const n=nums(inp.value); if(!n.length) return {empty:true}; return {ok:n.length===1&&n[0]===t.a}};
+  }
+  if(t.t==="set"){
+    const inp=el("input",{type:"text",class:"wide",id:id+"-in",placeholder:t.ph||"","aria-label":"Ответ"});
+    const f=el("div",{class:"field"}); f.append(el("label",{for:id+"-in"},"Ответ:"),inp); box.append(f);
+    return ()=>{const n=[...new Set(nums(inp.value))]; if(!n.length) return {empty:true};
+      const miss=t.a.filter(x=>!n.includes(x)).length, extra=n.filter(x=>!t.a.includes(x)).length;
+      if(!miss&&!extra) return {ok:true};
+      return {ok:false,msg: extra?"Среди чисел есть лишние. Проверь каждое.":`Не хватает ещё ${miss} ${miss===1?"числа":"чисел"}.`}};
+  }
+  if(t.t==="fields"||t.t==="sels"||t.t==="mixed"){
+    const ins=t.f.map((f,k)=>{
+      const w=el("div",{class:"field"}); const fid=id+"-f"+k; let inp;
+      if(f.o){inp=el("select",{id:fid}); inp.append(el("option",{value:""},"—")); f.o.forEach(o=>inp.append(el("option",{value:o},o)))}
+      else inp=el("input",{type:"text",inputmode:"numeric",id:fid});
+      w.append(el("label",{for:fid},f.l+":"),inp); if(f.u) w.append(el("span",{},f.u)); box.append(w); return inp;});
+    return ()=>{
+      if(ins.some(i=>!String(i.value).trim())) return {empty:true};
+      if(t.unordered){const got=ins.map(i=>nums(i.value)[0]).sort((a,b)=>a-b), want=t.f.map(f=>f.a).sort((a,b)=>a-b); return {ok:got.join()===want.join()}}
+      return {ok:t.f.every((f,k)=> f.o? norm(ins[k].value)===norm(f.a) : nums(ins[k].value)[0]===f.a && nums(ins[k].value).length===1)};
+    };
+  }
+  if(t.t==="choice"){
+    const wrap=el("div",{class:"opts"}); let sel=null;
+    t.o.forEach((o,k)=>{const b=el("button",{class:"opt",type:"button","aria-pressed":"false"},`<b>${LETTERS[k]})</b>${o}`);
+      b.onclick=()=>{sel=k;wrap.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true")}; wrap.append(b)});
+    box.append(wrap);
+    return ()=> sel===null?{empty:true}:{ok:sel===t.a};
+  }
+  if(t.t==="pick"){
+    const wrap=el("div",{class:"chips"}); const live=el("div",{class:"live"}); let picked=[];
+    const upd=()=>{live.textContent=picked.length?`Выбрано: ${picked.map(i=>t.from[i]).join(" + ")} = ${picked.reduce((s,i)=>s+t.from[i],0)}`:`Выбери ${t.n} числа`};
+    t.from.forEach((n,k)=>{const b=el("button",{class:"chip",type:"button","aria-pressed":"false"},String(n));
+      b.onclick=()=>{const i=picked.indexOf(k); if(i>=0)picked.splice(i,1); else {if(picked.length>=t.n)return; picked.push(k)} b.setAttribute("aria-pressed",String(picked.includes(k))); upd()}; wrap.append(b)});
+    box.append(wrap,live); upd();
+    return ()=>{ if(picked.length!==t.n) return {empty:true,msg:`Нужно выбрать ровно ${t.n} числа.`}; return {ok:picked.reduce((s,i)=>s+t.from[i],0)===t.target}};
+  }
+  if(t.t==="signs"){
+    const rows=t.multi||[{nums:t.nums,target:t.target}];
+    const checks=rows.map((r,ri)=>{
+      const line=el("div",{class:"signs"}); const ops=Array(r.nums.length-1).fill(null); const live=el("div",{class:"live"});
+      const upd=()=>{live.textContent= ops.every(Boolean)? `Получается: ${+evalExpr(r.nums,ops).toFixed(4)}` : "Нажимай на клеточки, чтобы поменять знак"};
+      r.nums.forEach((n,k)=>{
+        line.append(el("span",{},String(n)));
+        if(k<ops.length){const b=el("button",{class:"sign",type:"button","aria-label":"знак "+(k+1)},"?");
+          b.onclick=()=>{const cur=ops[k]; const ni=cur===null?0:(t.ops.indexOf(cur)+1)%t.ops.length; ops[k]=t.ops[ni]; b.textContent=ops[k]; b.classList.add("set"); upd()};
+          line.append(b)}
+      });
+      line.append(el("span",{},"= "+r.target)); line.append(live); box.append(line); upd();
+      return ()=> ops.every(Boolean)? Math.abs(evalExpr(r.nums,ops)-r.target)<1e-9 : null;
+    });
+    return ()=>{const res=checks.map(c=>c()); if(res.some(x=>x===null)) return {empty:true,msg:"Поставь все знаки."}; return {ok:res.every(Boolean)}};
+  }
+}
+
+function renderSection(){
+  const s=SECTIONS.find(x=>x.id===current); const main=document.getElementById("main"); main.innerHTML="";
+  const head=el("div",{class:"sec-head"},`<h2>${s.name}</h2><p>${s.desc}${s.link?` Источник: <a href="${s.link}" target="_blank" rel="noopener">systematika.org</a>.`:""}</p>`);
+  main.append(head);
+  const list=el("div",{class:"tasks"});
+  s.tasks.forEach((t,i)=>{
+    const id=s.id+"-"+i, st=state[id];
+    const card=el("article",{class:"task"+(st==="ok"?" ok":"")+(st==="sol"?" done-sol":"")});
+    card.append(el("div",{class:"num"},String(i+1)));
+    card.append(el("div",{class:"meta"},`<span class="pts">${t.pts} ${t.pts===1?"балл":t.pts<5?"балла":"баллов"}</span><span class="stars" aria-hidden="true">${S(Math.min(t.pts,5))}</span>`));
+    card.append(el("p",{class:"q"},t.q));
+    if(t.star){const f=el("div",{class:"figure",style:"color:#1d2a44"}); f.innerHTML=starSVG(false); card.append(f)}
+    if(t.imgs){const figs=el("div",{class:"figs"}); t.imgs.forEach(src=>{const f=el("div",{class:"figure"}); f.append(el("img",{src:"img/"+src,alt:"Рисунок к задаче "+(i+1),loading:"lazy"})); figs.append(f)}); card.append(figs)}
+    const box=el("div",{class:"answer"}); card.append(box);
+    const check=buildAnswer(t,box,id);
+    const acts=el("div",{class:"actions"});
+    const bc=el("button",{class:"check",type:"button"},"Проверить");
+    const bh=el("button",{class:"hint",type:"button"},"Показать решение");
+    acts.append(bc,bh); card.append(acts);
+    const fb=el("div",{class:"fb",hidden:""}); card.append(fb);
+    const sol=el("div",{class:"sol",hidden:""},`<h4>Решение</h4>${t.sol}`);
+    if(t.solImg){const f=el("div",{class:"figure",style:"margin-top:8px"}); f.append(el("img",{src:"img/"+t.solImg,alt:"Рисунок к решению",loading:"lazy"})); sol.append(f)}
+    if(t.star){const f=el("div",{class:"figure",style:"margin-top:8px;color:#1d2a44"}); f.innerHTML=starSVG(true); sol.append(f)}
+    card.append(sol);
+    const showSol=()=>{sol.hidden=false; bh.hidden=true};
+    if(st==="ok"){fb.hidden=false;fb.className="fb ok";fb.textContent="Верно! Задача решена.";bc.disabled=true;showSol()}
+    if(st==="sol"){showSol();fb.hidden=false;fb.className="fb bad";fb.textContent="Решение открыто, баллы за эту задачу не начисляются.";bc.disabled=true}
+    bc.onclick=()=>{
+      const r=check(); fb.hidden=false;
+      if(r.empty){fb.className="fb bad";fb.textContent=r.msg||"Сначала впиши или выбери ответ.";return}
+      if(r.ok){state[id]="ok";save();fb.className="fb ok";fb.textContent=`Верно! +${t.pts} ${t.pts===1?"балл":t.pts<5?"балла":"баллов"}`;card.classList.add("ok");bc.disabled=true;showSol();renderTabs();maybeFinal()}
+      else{fb.className="fb bad";fb.textContent=r.msg||"Пока неверно. Подумай ещё и попробуй снова."}
+    };
+    bh.onclick=()=>{ if(state[id]!=="ok"){state[id]="sol";save();card.classList.add("done-sol");bc.disabled=true;fb.hidden=false;fb.className="fb bad";fb.textContent="Решение открыто, баллы за эту задачу не начисляются."} showSol(); renderTabs(); maybeFinal()};
+    list.append(card);
+  });
+  main.append(list);
+  const fin=el("div",{class:"final",id:"final"}); main.append(fin); maybeFinal();
+}
+
+function maybeFinal(){
+  const s=SECTIONS.find(x=>x.id===current); const fin=document.getElementById("final"); if(!fin) return;
+  const done=s.tasks.filter((t,i)=>state[s.id+"-"+i]).length; const {g,m}=secScore(s);
+  const idx=SECTIONS.indexOf(s), next=SECTIONS[idx+1];
+  let msg = done<s.tasks.length ? `Решено задач: ${done} из ${s.tasks.length}. Баллы за тур: ${g} из ${m}.` :
+    (g===m?`Отлично! Все задачи тура решены: ${g} из ${m} баллов.`: g>=m*0.6?`Хороший результат: ${g} из ${m} баллов.`:`Тур пройден: ${g} из ${m} баллов. Загляни в решения и попробуй другие туры.`);
+  fin.innerHTML=`<p>${msg}</p>`;
+  if(done===s.tasks.length){const c=el("button",{class:"check cert-btn",type:"button"},"Получить сертификат"); c.onclick=()=>openCert(s); fin.append(c)}
+  else fin.append(el("p",{style:"color:var(--muted);font-size:14px;flex-basis:100%"},"Реши или открой все задачи тура, чтобы получить сертификат."));
+  if(next){const b=el("button",{class:"check",type:"button"},`Дальше: ${next.name} →`); b.onclick=()=>document.getElementById("tab-"+next.id).click(); fin.append(b)}
+}
+
+const resetBtn=document.getElementById("reset"); let armed=false;
+resetBtn.onclick=()=>{ if(!armed){armed=true;resetBtn.textContent="Точно стереть все ответы?";setTimeout(()=>{armed=false;resetBtn.textContent="Начать заново"},3000);return}
+  state={};save();armed=false;resetBtn.textContent="Начать заново";renderTabs();renderSection()};
+
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1); if(SECTIONS.some(s=>s.id===h)){current=h;renderTabs();renderSection()}});
+/* ---------- Имя ученика и сертификаты ---------- */
+let studentName=""; try{studentName=localStorage.getItem(KEY+"-name")||""}catch(e){}
+const nameIn=document.getElementById("student-name"), certNameIn=document.getElementById("cert-name-in");
+nameIn.value=studentName;
+const setName=v=>{studentName=v; try{localStorage.setItem(KEY+"-name",v)}catch(e){}; if(nameIn.value!==v)nameIn.value=v; if(certNameIn.value!==v)certNameIn.value=v};
+nameIn.addEventListener("input",()=>setName(nameIn.value));
+let certSec=null;
+certNameIn.addEventListener("input",()=>{setName(certNameIn.value); if(certSec) drawCert()});
+
+function level(g,m){const p=m?g/m:0; return p>=0.9?"Победитель":p>=0.6?"Призёр":"Участник"}
+
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function fitText(ctx,text,font,size,maxW){let s=size; do{ctx.font=`${font.replace("{s}",s)}`; s-=2}while(ctx.measureText(text).width>maxW && s>20); return s+2}
+function starPath(ctx,cx,cy,R,r){ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rad=i%2?r:R;ctx.lineTo(cx+rad*Math.cos(a),cy+rad*Math.sin(a))}ctx.closePath()}
+
+function drawCert(){
+  const s=certSec, cv=document.getElementById("cert-canvas"), ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  const {g,m}=secScore(s);
+  // фон-рамка: яркий градиент
+  const grd=ctx.createLinearGradient(0,0,W,H); grd.addColorStop(0,"#ff4f79"); grd.addColorStop(.35,"#ff8a3d"); grd.addColorStop(.7,"#7b5cff"); grd.addColorStop(1,"#1fb6ff");
+  ctx.fillStyle=grd; ctx.fillRect(0,0,W,H);
+  // математические символы по рамке
+  const sym=["+","−","×",":","=","1","2","3","5","7","9","%"]; ctx.textAlign="center"; ctx.textBaseline="middle";
+  let k=0; const place=(x,y)=>{ctx.font=`800 ${34+(k*7)%22}px Rubik, sans-serif`; ctx.fillStyle=k%3===0?"rgba(255,225,77,.95)":"rgba(255,255,255,.55)"; ctx.fillText(sym[k%sym.length],x,y); k++};
+  for(let x=60;x<W;x+=95){place(x,38);place(x+40,H-38)}
+  for(let y=130;y<H-90;y+=95){place(38,y);place(W-38,y)}
+  // лист
+  rr(ctx,70,70,W-140,H-140,34); ctx.fillStyle="#fffdf6"; ctx.fill();
+  ctx.lineWidth=6; ctx.strokeStyle="#ffd23f"; rr(ctx,92,92,W-184,H-184,26); ctx.stroke();
+  // клеточки на листе (тетрадь)
+  ctx.save(); rr(ctx,92,92,W-184,H-184,26); ctx.clip(); ctx.strokeStyle="rgba(47,91,211,.07)"; ctx.lineWidth=1.5;
+  for(let x=92;x<W-92;x+=30){ctx.beginPath();ctx.moveTo(x,92);ctx.lineTo(x,H-92);ctx.stroke()}
+  for(let y=92;y<H-92;y+=30){ctx.beginPath();ctx.moveTo(92,y);ctx.lineTo(W-92,y);ctx.stroke()}
+  ctx.restore();
+  // уголки-фигуры
+  ctx.fillStyle="#3bceac"; ctx.beginPath(); ctx.moveTo(130,250); ctx.lineTo(180,160); ctx.lineTo(230,250); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#ff4f79"; ctx.save(); ctx.translate(W-185,205); ctx.rotate(.35); ctx.fillRect(-36,-36,72,72); ctx.restore();
+  ctx.strokeStyle="#7b5cff"; ctx.lineWidth=12; ctx.beginPath(); ctx.arc(185,H-200,42,0,Math.PI*2); ctx.stroke();
+  ctx.fillStyle="#1fb6ff"; starPath(ctx,W-185,H-200,52,22); ctx.fill();
+  // заголовок
+  ctx.fillStyle="#7b5cff"; ctx.font="800 118px Rubik, sans-serif"; ctx.fillText("СЕРТИФИКАТ",W/2,215);
+  ctx.fillStyle="#ff4f79"; ctx.font="700 34px Rubik, sans-serif"; ctx.fillText("Олимпиадные задания по математике · 2 класс",W/2,305);
+  ctx.fillStyle="#5b6b86"; ctx.font="600 36px Nunito, sans-serif"; ctx.fillText("Настоящий сертификат выдан",W/2,385);
+  // имя
+  const nm=(studentName||"").trim()||"Имя Фамилия";
+  const fs=fitText(ctx,nm,"800 {s}px Rubik, sans-serif",96,W-420);
+  ctx.font=`800 ${fs}px Rubik, sans-serif`; ctx.fillStyle=studentName.trim()?"#1d2a44":"#b9c2d3"; ctx.fillText(nm,W/2,478);
+  const nw=Math.min(ctx.measureText(nm).width+80,W-360); ctx.strokeStyle="#ffd23f"; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(W/2-nw/2,540); ctx.lineTo(W/2+nw/2,540); ctx.stroke();
+  // тур
+  ctx.fillStyle="#1d2a44"; ctx.font="600 38px Nunito, sans-serif"; ctx.fillText("за успешное прохождение тура",W/2,605);
+  ctx.fillStyle="#2f5bd3"; ctx.font="800 60px Rubik, sans-serif"; ctx.fillText(`«${s.name}»`,W/2,678);
+  // медаль с результатом
+  const mx=W/2, my=825;
+  ctx.fillStyle="#ff4f79"; ctx.beginPath(); ctx.moveTo(mx-60,my+35); ctx.lineTo(mx-90,my+130); ctx.lineTo(mx-52,my+110); ctx.lineTo(mx-30,my+142); ctx.lineTo(mx-8,my+52); ctx.fill();
+  ctx.fillStyle="#1fb6ff"; ctx.beginPath(); ctx.moveTo(mx+60,my+35); ctx.lineTo(mx+90,my+130); ctx.lineTo(mx+52,my+110); ctx.lineTo(mx+30,my+142); ctx.lineTo(mx+8,my+52); ctx.fill();
+  ctx.fillStyle="#ffd23f"; ctx.beginPath(); ctx.arc(mx,my,82,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="#e0a800"; ctx.lineWidth=7; ctx.beginPath(); ctx.arc(mx,my,69,0,Math.PI*2); ctx.stroke();
+  ctx.fillStyle="#1d2a44"; ctx.font="800 46px Rubik, sans-serif"; ctx.fillText(`${g}/${m}`,mx,my-8); ctx.font="700 22px Nunito, sans-serif"; ctx.fillText("баллов",mx,my+30);
+  // уровень слева, дата справа
+  ctx.textAlign="left"; ctx.fillStyle="#5b6b86"; ctx.font="600 28px Nunito, sans-serif"; ctx.fillText("Результат",200,800);
+  ctx.fillStyle="#ff4f79"; ctx.font="800 50px Rubik, sans-serif"; ctx.fillText(level(g,m),200,855);
+  ctx.textAlign="right"; ctx.fillStyle="#5b6b86"; ctx.font="600 28px Nunito, sans-serif"; ctx.fillText("Дата",W-200,800);
+  ctx.fillStyle="#1d2a44"; ctx.font="800 44px Rubik, sans-serif"; ctx.fillText(new Date().toLocaleDateString("ru-RU"),W-200,855);
+  // автор
+  ctx.textAlign="center"; ctx.fillStyle="#5b6b86"; ctx.font="600 26px Nunito, sans-serif";
+  ctx.fillText("Автор-разработчик: Николаева Марианна Ивановна",W/2,H-128);
+}
+
+let downloadsP=null;
+async function openCert(s){
+  certSec=s; certNameIn.value=studentName;
+  const modal=document.getElementById("cert-modal"); modal.hidden=false;
+  document.getElementById("cert-msg").textContent="";
+  try{await Promise.all([document.fonts.load("800 60px Rubik"),document.fonts.load("700 30px Rubik"),document.fonts.load("600 30px Nunito"),document.fonts.load("700 30px Nunito")])}catch(e){}
+  drawCert();
+  if(!studentName.trim()) certNameIn.focus(); else document.getElementById("cert-save").focus();
+  if(!downloadsP && window.claude && window.claude.use) downloadsP=window.claude.use("downloads").catch(()=>null);
+}
+const closeCert=()=>{document.getElementById("cert-modal").hidden=true; certSec=null};
+document.getElementById("cert-close").onclick=closeCert;
+document.getElementById("cert-modal").addEventListener("click",e=>{if(e.target.id==="cert-modal")closeCert()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&certSec)closeCert()});
+document.getElementById("cert-save").onclick=async()=>{
+  const msg=document.getElementById("cert-msg");
+  if(!studentName.trim()){msg.textContent="Сначала впиши имя ученика.";certNameIn.focus();return}
+  const cv=document.getElementById("cert-canvas");
+  const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+  const dl=downloadsP?await downloadsP:null;
+  const fname=`Сертификат — ${studentName.trim()} — ${certSec.name}.png`;
+  if(dl){
+    try{await dl.save({filename:fname,data:blob}); msg.textContent="Сертификат сохранён."}
+    catch(err){ msg.textContent = err&&err.code==="declined" ? "Сохранение отменено." : "Скачать здесь не получилось. Нажмите на сертификат правой кнопкой мыши и выберите «Сохранить изображение»."}
+  } else if(!window.claude){
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=fname; document.body.append(a); a.click(); a.remove();
+    msg.textContent="Сертификат сохранён в папку «Загрузки».";
+  } else {
+    msg.textContent="Нажмите на сертификат правой кнопкой мыши (или удерживайте на телефоне) и выберите «Сохранить изображение».";
+  }
+};
+
+renderTabs(); renderSection();
+</script>
+
+</body></html>
